@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#142924">
+  <title>Emberfall: Survive the Long Night</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101e1c;color:#f2e5c7;font-family:Georgia,serif}canvas{display:block;width:100%;height:100%;object-fit:contain;outline:none;cursor:crosshair}#fallback{position:absolute;left:24px;bottom:14px;color:#ddd;font:12px monospace;pointer-events:none}canvas:focus{outline:none}
+  </style>
+</head>
+<body>
+  <canvas id="game" width="1280" height="720" tabindex="0" aria-label="Emberfall survival game. WASD move, click gather or attack, E build, Q change recipe, F eat, R refuel, space dodge. Survive three nights."></canvas>
+  <div id="fallback" role="status"></div>
+  <script>
+    // Capture load/runtime errors before any ES module starts, including failed imports.
+    addEventListener('error', event => {
+      document.documentElement.dataset.error = event.message || 'Asset failed to load';
+      document.getElementById('fallback').textContent = 'Game error: ' + document.documentElement.dataset.error;
+    }, true);
+    addEventListener('unhandledrejection', event => {
+      document.documentElement.dataset.error = String(event.reason);
+      document.getElementById('fallback').textContent = 'Game error: ' + String(event.reason);
+    });
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
